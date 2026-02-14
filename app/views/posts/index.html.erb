@@ -1,0 +1,26 @@
+<h1>Members Only Posts</h1>
+
+<% if user_signed_in? %>
+  <p>
+    Logged in as <%= current_user.email %> |
+    <%= link_to "New Post", new_post_path %> |
+    <%= link_to "Logout", destroy_user_session_path, method: :delete %>
+  </p>
+<% else %>
+  <p>
+    <%= link_to "Sign Up", new_user_registration_path %> |
+    <%= link_to "Login", new_user_session_path %>
+  </p>
+<% end %>
+
+<hr>
+
+<% @posts.each do |post| %>
+  <p><%= post.content %></p>
+
+  <% if user_signed_in? %>
+    <small>— <%= post.user.email %></small>
+  <% end %>
+
+  <hr>
+<% end %>
